@@ -1,6 +1,6 @@
 //! Persistent settings, stored as a flat INI file next to the executable.
 
-use anyhow::{Context, Result, anyhow};
+use anyhow::{anyhow, Context, Result};
 use std::path::PathBuf;
 
 #[derive(Clone, Debug)]

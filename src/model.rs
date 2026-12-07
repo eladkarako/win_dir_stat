@@ -93,8 +93,8 @@ pub fn is_drive_root(path: &std::path::Path) -> bool {
     let bytes = text.as_bytes();
     (bytes.len() == 2 && bytes[1] == b':')
         || (bytes.len() == 3
-            && bytes[1] == b':'
-            && (bytes[2] == b'\\' || bytes[2] == b'/'))
+        && bytes[1] == b':'
+        && (bytes[2] == b'\\' || bytes[2] == b'/'))
 }
 
 /// Case-insensitive name comparison without allocating.
@@ -103,8 +103,8 @@ pub fn cmp_name(
     b: &str,
 ) -> Ordering {
     a.chars()
-        .flat_map(|c| c.to_lowercase())
-        .cmp(b.chars().flat_map(|c| c.to_lowercase()))
+     .flat_map(|c| c.to_lowercase())
+     .cmp(b.chars().flat_map(|c| c.to_lowercase()))
 }
 
 #[derive(Debug)]

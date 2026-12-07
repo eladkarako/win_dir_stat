@@ -10,13 +10,13 @@
 //! symbol. `kernel32` and `shell32` are linked explicitly, which lets the crate
 //! drop its `windows-sys` dependency.
 
-use std::ffi::{OsString, c_void};
+use std::ffi::{c_void, OsString};
 use std::io;
 use std::os::windows::ffi::{OsStrExt, OsStringExt};
 use std::path::Path;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-use anyhow::{Context, Result, anyhow};
+use anyhow::{anyhow, Context, Result};
 
 pub type Handle = *mut c_void;
 type Bool = i32;
@@ -265,8 +265,8 @@ impl FindEntry {
         let dot = u16::from(b'.');
         if (len == 1 && data.file_name[0] == dot)
             || (len == 2
-                && data.file_name[0] == dot
-                && data.file_name[1] == dot)
+            && data.file_name[0] == dot
+            && data.file_name[1] == dot)
         {
             return None;
         }
@@ -383,9 +383,9 @@ pub fn filetime_to_systemtime(ft: FileTime) -> Option<SystemTime> {
         Some(
             UNIX_EPOCH
                 + Duration::new(
-                    (delta / 10_000_000) as u64,
-                    ((delta % 10_000_000) * 100) as u32,
-                ),
+                (delta / 10_000_000) as u64,
+                ((delta % 10_000_000) * 100) as u32,
+            ),
         )
     } else {
         let delta = -delta;

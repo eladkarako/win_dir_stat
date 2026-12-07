@@ -24,8 +24,8 @@ use fltk::window::Window;
 use std::cell::RefCell;
 use std::path::PathBuf;
 use std::rc::Rc;
-use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::Arc;
 
 const MENU_FREE: &str = "&Options/Show &Free Space";
 const MENU_UNKNOWN: &str = "&Options/Show &Unknown Space";
@@ -363,9 +363,9 @@ fn wire(
                 let ext_idx = {
                     let a = state.borrow();
                     a.tree
-                        .ext_order
-                        .get(row as usize)
-                        .copied()
+                     .ext_order
+                     .get(row as usize)
+                     .copied()
                 };
                 if let Some(idx) = ext_idx {
                     {
@@ -446,16 +446,16 @@ fn wire(
                 let hit = {
                     let a = state.borrow();
                     a.treemap
-                        .rects
-                        .iter()
-                        .rev()
-                        .find(|r| {
-                            mx >= r.x
-                                && mx < r.x + r.w
-                                && my >= r.y
-                                && my < r.y + r.h
-                        })
-                        .map(|r| r.node)
+                     .rects
+                     .iter()
+                     .rev()
+                     .find(|r| {
+                         mx >= r.x
+                             && mx < r.x + r.w
+                             && my >= r.y
+                             && my < r.y + r.h
+                     })
+                     .map(|r| r.node)
                 };
                 let Some(id) = hit else {
                     return false;
@@ -466,7 +466,7 @@ fn wire(
                     let show_free = a.settings.show_free;
                     let show_unknown = a.settings.show_unknown;
                     a.tree
-                        .expand_to(id, show_free, show_unknown);
+                     .expand_to(id, show_free, show_unknown);
                 }
                 sync_tables(&state, &widgets);
                 scroll_to_selected(&state, &widgets);
@@ -1423,13 +1423,13 @@ fn start_scan(
     let index = {
         let a = state.borrow();
         a.drives
-            .iter()
-            .position(|drive| path.starts_with(drive))
+         .iter()
+         .position(|drive| path.starts_with(drive))
     };
     if let Some(index) = index {
         w.drive_choice
-            .clone()
-            .set_value(index as i32);
+         .clone()
+         .set_value(index as i32);
     }
 
     w.progress.clone().set_value(0.0);
@@ -1551,7 +1551,7 @@ fn activate_row(
             let show_free = a.settings.show_free;
             let show_unknown = a.settings.show_unknown;
             a.tree
-                .rebuild_visible(show_free, show_unknown);
+             .rebuild_visible(show_free, show_unknown);
             None
         } else if node.kind == NodeKind::File {
             Some(a.tree.path_of(id))
@@ -1587,7 +1587,7 @@ fn sort_by(
         let show_free = a.settings.show_free;
         let show_unknown = a.settings.show_unknown;
         a.tree
-            .rebuild_visible(show_free, show_unknown);
+         .rebuild_visible(show_free, show_unknown);
         a.settings.sort_col = column.key().to_string();
         a.settings.sort_asc = ascending;
         a.persist_settings();
@@ -1603,12 +1603,12 @@ fn scroll_to_selected(
     let row = {
         let a = state.borrow();
         a.selected
-            .and_then(|id| a.tree.find_row(id))
+         .and_then(|id| a.tree.find_row(id))
     };
     if let Some(row) = row {
         w.tree_table
-            .clone()
-            .set_row_position((row as i32).saturating_sub(3));
+         .clone()
+         .set_row_position((row as i32).saturating_sub(3));
     }
 }
 
@@ -1763,7 +1763,7 @@ fn toggle_option(
         let show_free = a.settings.show_free;
         let show_unknown = a.settings.show_unknown;
         a.tree
-            .rebuild_visible(show_free, show_unknown);
+         .rebuild_visible(show_free, show_unknown);
         a.treemap.dirty = true;
         a.persist_settings();
     }

@@ -4,7 +4,7 @@
 //! arguments and reports failures through `anyhow`.
 
 use crate::bindings;
-use anyhow::{Context, Result, bail};
+use anyhow::{bail, Context, Result};
 use std::path::{Path, PathBuf};
 
 /// Open a file or folder with its default handler.

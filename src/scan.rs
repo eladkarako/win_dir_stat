@@ -8,10 +8,10 @@
 
 use crate::bindings;
 use crate::model::{
-    Extension, FILE_PALETTE, FileTree, Node, NodeKind, SortCol,
-    cmp_name, is_drive_root,
+    cmp_name, is_drive_root, Extension, FileTree, Node, NodeKind,
+    SortCol, FILE_PALETTE,
 };
-use anyhow::{Context, bail};
+use anyhow::{bail, Context};
 use fltk::app::Sender;
 use std::collections::{BTreeMap, VecDeque};
 use std::ffi::OsString;
@@ -380,7 +380,7 @@ fn worker(
         s.pending = s.pending.saturating_sub(1) + children.len();
         for (path, node, depth) in children {
             s.queue
-                .push_back(DirTask { path, node, depth });
+             .push_back(DirTask { path, node, depth });
         }
         cv.notify_all();
     }
