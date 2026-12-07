@@ -1,40 +1,18 @@
-# WinDirStat Rust (FLTK port)
+# WinDirStat
 
-WinDirStat built using rust and fltk (Windows OS only).
+<img width="48" src="resources/logos/app.png" />
 
-- scans folders much faster. improved multi-threading logic.
-- fixing support for initial folder from argument.
-- portable, no installation, single file, plus optional ini settings file. static build with MSVC, with minimal dependencies.
-- tree-map is KDirStat-style, with flat fills. Free space / unknown space pseudo-items for drive roots (`GetDiskFreeSpaceExW`).
-- all the normal functionality (click to focus, recycle/delete, open in explorer).
+a Rust+FLTK rebuilt of WinDirStat (basic functionality),  
+it is lean, fast and portable - one file plus optional `ini` for settings.  
+decent tree-map is KDirStat-style, with (currently) flat fills.  
+it isn't as pretty as the C# version as it uses basic table "default widgets" of FLTK for speedy development,  
+and its color scheme needs some work, but basic functionality is here.  
+there aren't really anything for speed other than avoiding duplicated work and switching to `FindFirstFileExW`,  
+limited by I/O, unless I'll piggyback NTFS/WMI/USN Journal or rely on partial updates (which I'll need to add eventually),  
+multi-threading only gets you "so far".
 
-<hr/>
-
-this is still under development,  
-the graphics isn't as good as it uses just the default "table" like fill,  
-and does not apply color mapping correctly (or what you'll expect to see "correctly", there is no "no same color near each other" which renders a lot more color variations, and no gradient fill),  
-the `FindFirstFileExW` is a lot faster but the I/O is limited by real conditions,  
-so no amount of parallelism and additional multi-threading would help (still, I've tried),  
-only slight improvements are removal of repeating evaluation of folder and files,  
-as splitting large folder's readout content over multiple-threads (but the improvement is minor).  
-I had few fixes but most of the work done was migration and trying to clone the UI with only simplified FLTK GUI.  
-there are still leftovers, the exe is linked against external DLL files (see below) and lack graphics icon in the Window.  
-fine details would be added later, sadly I didn't bother gradually git commit the changes as they were added 😁..
-
-<hr/>
-
-rust toolchain automatically identifies all the needed environment variations for building  
-you only need to have Visual Studio (2026 community) with C++ desktop development.  
-it will use its MSVC and cmake and ninja (still fltk build IS SLOW!)
-
-as for standards, the 2024 rust code standards is used, so raw Win API are in `bindings.rs`,  
-with `unsafe extern "system"` declarations pinned with `#[link_name]`, and each is wrapped with safe helper  
-that reports `GetLastError` through `anyhow`, the rest of the crate is safe Rust.  
-The only external crates are minimal `anyhow` and `fltk` (with `default-features = false` and only the features this app needs).
-
-<hr/>
-
-### Windows DLL linking
+rust toolchain automatically identifies ninja and cmake for the architecture, only thing needed is MSVC by installing Visual Studio (2026 community) with C++ desktop development.  
+using the newest 2024 rust code standards, so raw Win API are in `bindings.rs` with `unsafe extern "system"` declarations pinned with `#[link_name]`, and each is wrapped with safe helper that reports `GetLastError` through `anyhow`, the rest of the crate is safe Rust, with only external crates are minimal `anyhow` and `fltk` (with `default-features = false` and only the features this app needs), although it is static build with no external dependency for MSVC and FLTK, there are still quite few Windows DLL being linked, as explain below:  
 
 | DLL                                | Symbols                                 | Why it is present                                          |
 |------------------------------------|-----------------------------------------|------------------------------------------------------------|
@@ -48,7 +26,7 @@ The only external crates are minimal `anyhow` and `fltk` (with `default-features
 | `ntdll.dll`                        | NT file APIs used by Rust std           | Rust std file I/O                                          |
 | `api-ms-win-core-synch-l1-2-0.dll` | `WaitOnAddress`, `WakeByAddress*`       | Rust std thread parking used by scanner threads and `join` |
 
-
+this was actually kind of weird so I've checked the origin of some of those,  
 
 - `bcryptprimitives.dll` (`ProcessPrng`):  
 it was linked because the scanner's extension lookup used `HashMap`,  
@@ -70,7 +48,7 @@ The synch DLL is part of Rust's thread parker; any Rust program that spawns and 
 <hr/>
 
 
-### Usage
+### program usage
 
 ```
 windirstat.exe [optional path]
